@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideworks Yard — a physics sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="868"></canvas>
+  <div id="toolbar"></div>
+  <div id="hud"></div>
+  <div id="banner" style="display:none"></div>
+  <div id="title" class="overlay" style="display:none">
+    <div class="panel">
+      <h1>TIDEWORKS YARD</h1>
+      <p class="tag">A physics sandbox on the harbor. Build across the channel,<br>
+      load the gold cargo onto the ship, and mind the water.</p>
+      <p class="goals">⛵ Load the ship &nbsp;·&nbsp; 🗼 Touch the sky line &nbsp;·&nbsp; ☁️ Lift the cargo</p>
+      <p class="help">Drag to place beams and ropes · pin the bridge ends to the cliff and the ship<br>
+      Click to drop balls, crates and wheels · Balloon lifts · Rocket burns · Pin anchors · A / D drives wheels · Space pauses</p>
+      <button id="play-btn">Start building</button>
+    </div>
+  </div>
+  <div id="pause" class="overlay" style="display:none">
+    <div class="panel">
+      <h1>PAUSED</h1>
+      <p class="tag">The yard waits. Your tower is not getting any shorter.</p>
+      <button id="resume-btn">Keep building</button>
+    </div>
+  </div>
+  <div id="end" class="overlay" style="display:none">
+    <div class="panel">
+      <h1>YARD MASTER!</h1>
+      <p class="tag">All three challenges done. The ship sails with your cargo.</p>
+      <p class="goals">Final score: <b id="end-score">0</b></p>
+      <button id="again-btn">Build again</button>
+      <button id="title-btn">Title screen</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

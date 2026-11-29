@@ -1,0 +1,64 @@
+/* Tideworks Yard — the page around the canvas: toolbar, HUD, banners. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #22303c; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+#wrap { position: relative; width: 1280px; height: 868px; }
+#game { display: block; width: 1280px; height: 868px; touch-action: none; cursor: crosshair; }
+#toolbar {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; gap: 4px; padding: 6px 8px;
+  background: rgba(20, 32, 44, 0.88);
+  align-items: center;
+}
+#toolbar button {
+  border: 1px solid #4a5a68; background: #2c3e50; color: #e8eef2;
+  font-size: 13px; font-weight: 600; padding: 5px 9px; border-radius: 5px;
+  cursor: pointer;
+}
+#toolbar button:hover { background: #3d5a73; }
+#toolbar button.active { background: #f2a541; color: #20180a; border-color: #f2a541; }
+#hud {
+  position: absolute; left: 8px; bottom: 8px; right: 8px;
+  display: flex; gap: 14px; align-items: center;
+  background: rgba(20, 32, 44, 0.82); color: #e8eef2;
+  padding: 6px 10px; border-radius: 6px; font-size: 13px;
+}
+#hud .stat b { color: #ffd76a; }
+#hud .chips { margin-left: auto; display: flex; gap: 6px; }
+#hud .chip {
+  border: 1px solid #4a5a68; border-radius: 4px; padding: 2px 7px;
+  font-size: 12px; color: #b8c4ce;
+}
+#hud .chip.done { background: #2e7d46; border-color: #2e7d46; color: #fff; }
+#banner {
+  position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
+  background: rgba(242, 165, 65, 0.95); color: #20180a;
+  font-size: 19px; font-weight: 800; padding: 8px 18px; border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); white-space: nowrap;
+}
+.overlay {
+  position: absolute; inset: 0; display: flex;
+  align-items: center; justify-content: center;
+  background: rgba(16, 28, 40, 0.55);
+}
+.overlay .panel {
+  background: rgba(24, 38, 52, 0.94); color: #eef4f8;
+  border: 2px solid #f2a541; border-radius: 12px;
+  padding: 28px 36px; text-align: center; max-width: 560px;
+}
+.overlay h1 { margin: 0 0 10px; font-size: 42px; letter-spacing: 2px; color: #ffd76a; }
+.overlay .tag { font-size: 16px; line-height: 1.5; margin: 0 0 12px; }
+.overlay .goals { font-size: 15px; margin: 0 0 12px; }
+.overlay .help { font-size: 13px; color: #b8c4ce; line-height: 1.6; margin: 0 0 18px; }
+.overlay button {
+  border: none; background: #f2a541; color: #20180a;
+  font-size: 17px; font-weight: 800; padding: 11px 22px; border-radius: 7px;
+  cursor: pointer; margin: 0 4px;
+}
+.overlay button:hover { background: #ffc95e; }
