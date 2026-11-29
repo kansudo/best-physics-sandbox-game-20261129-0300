@@ -69,6 +69,34 @@ except favicon 404s).
   loads main.js as a module; style.css holds the chrome. main.ts is the
   Node entrypoint; vendor/makefun-game.ts is the kit copy, byte-identical.
 
+## Resubmit fix — 2026-11-29 (grading run exited with code 1)
+
+The first submission (entry 01a2274e, commit e569fbf) passed 26 checks but
+its grading run failed: "the program exited with code 1", so it was never
+scored. Root cause, reproduced exactly: `main.ts` opened with
+`rmSync(outDir, { recursive: true, force: true })` where `outDir` is
+`/output`. In the grader `/output` is a mounted volume (kit harness:
+`MOUNT_SIZE_MIN_MI: /output's 128Mi`), and `rmdir` on a mount point fails
+with EBUSY ("Device or resource busy") even with `force: true` — verified
+by running the submitted commit's `main.ts` against a fresh tmpfs mount,
+which threw at `main.ts:14` and exited 1. Locally it never failed because
+`MAKEFUN_OUTPUT_DIR=out` is a plain directory. The game itself was never
+the problem.
+
+Fix (in `main.ts` only, game untouched): create the output directory, then
+clear only its contents — `readdirSync` + `rmSync` per entry — instead of
+removing the directory itself. Verified: two fresh tmpfs-mount runs (the
+grader's setup, fresh mount per run) both exit 0, outputs byte-identical
+to each other and byte-identical to the pre-fix output (dossier.json
+483,166 bytes); a planted stale file and stale directory are cleared.
+Headless physics suite still passes (1 pass, 0 fail). No design, art, or
+gameplay change, so the verdict below stands.
+
+**Verdict re-confirmed: prize level.** The fix touches only the entry
+program's output handling; criteria 1–5 are unchanged from the review
+above. The resubmit needs a fresh bundle (the code changed) and a new
+push + submit before 2026-11-30 12:00 JST.
+
 ## Checks
 
 - Headless physics suite (tests/test-physics.mjs): cover 0 breaks, collapse
